@@ -1,0 +1,5 @@
+# Docker Compose reads this file together with docker-compose.yml, so the web
+# UI starts with the bot and docker-compose.yml itself stays unchanged.
+services:
+  app:
+    command: bash webui/start.sh

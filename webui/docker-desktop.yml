@@ -1,0 +1,10 @@
+# For Docker Desktop on Windows or Mac, where the bot's own "host" network can't
+# be reached from the computer. The page is then at http://localhost:8088
+#
+# docker compose -f docker-compose.yml -f docker-compose.override.yml -f webui/docker-desktop.yml up -d --build
+services:
+  app:
+    network_mode: !reset null
+    ports:
+      # without 127.0.0.1: other devices in your network can open it too
+      - "127.0.0.1:8088:8088"
